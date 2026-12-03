@@ -1,6 +1,13 @@
 #' @export
 required_pkgs.tabular_pfn <- function(x, infra = TRUE, ...) {
-  c("tabpfn", "tabby")
+  if (x$engine == "tabpfn") {
+    eng <- "tabpfn"
+  } else if (x$engine == "brulee") {
+    eng <- "brulee"
+  } else {
+    eng <- character(0)
+  }
+  c(eng, "tabby")
 }
 
 # ------------------------------------------------------------------------------
