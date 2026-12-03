@@ -22,9 +22,12 @@ stub_tabicl_loaders <- function() {
     # classification checkpoint, `<= 0` a regression one. `tabicl_bridge()`
     # passes `file.path(path, files$config)`, so branch on the file name.
     tabicl_parse_config = function(path, ...) {
-      list(
-        max_classes = if (grepl("classification", path)) 10L else 0L
-      )
+      if (grepl("classification", path)) {
+        max_classes <- 10L
+      } else {
+        max_classes <- 0L
+      }
+      list(max_classes = max_classes)
     },
     # `tabicl_load_model()` reads the safetensors weights; the fake object it
     # returns is never inspected because the inference cores below are mocked.
@@ -46,10 +49,24 @@ stub_tabicl_loaders <- function() {
       }
       proba
     },
-    # Deterministic, non-constant regression predictions. Only the `mean` output
-    # is stubbed, which covers `type = "numeric"`.
-    tabicl_regressor_stats = function(loaded, x_train, y_train, x_test, ...) {
-      list(mean = seq_len(nrow(x_test)) + mean(y_train))
+    # Deterministic, non-constant regression predictions. The `mean` output
+    # covers `type = "numeric"`; when levels (`alphas`) are requested, the
+    # `quantiles` output covers `type = "quantile"` and increases with the
+    # level.
+    tabicl_regressor_stats = function(
+      loaded,
+      x_train,
+      y_train,
+      x_test,
+      ...,
+      alphas = NULL
+    ) {
+      center <- seq_len(nrow(x_test)) + mean(y_train)
+      res <- list(mean = center)
+      if (length(alphas) > 0) {
+        res$quantiles <- outer(center, stats::qnorm(alphas), "+")
+      }
+      res
     }
   )
 

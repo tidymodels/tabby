@@ -173,4 +173,72 @@ make_tabular_icl <- function() {
       )
     )
   )
+
+  # ----------------------------------------------------------------------------
+
+  # Released versions of parsnip do not declare this mode for the model, and
+  # an engine cannot be registered for an undeclared mode.
+  parsnip::set_model_mode("tabular_icl", mode = "quantile regression")
+
+  parsnip::set_model_engine(
+    "tabular_icl",
+    mode = "quantile regression",
+    eng = "brulee"
+  )
+  parsnip::set_dependency(
+    "tabular_icl",
+    eng = "brulee",
+    pkg = "brulee",
+    mode = "quantile regression"
+  )
+  parsnip::set_dependency(
+    "tabular_icl",
+    eng = "brulee",
+    pkg = "tabby",
+    mode = "quantile regression"
+  )
+
+  parsnip::set_fit(
+    model = "tabular_icl",
+    eng = "brulee",
+    mode = "quantile regression",
+    value = list(
+      interface = "formula",
+      protect = c("formula", "data"),
+      func = c(pkg = "brulee", fun = "brulee_tab_icl"),
+      defaults = list()
+    )
+  )
+
+  parsnip::set_encoding(
+    model = "tabular_icl",
+    eng = "brulee",
+    mode = "quantile regression",
+    options = list(
+      predictor_indicators = "none",
+      compute_intercept = FALSE,
+      remove_intercept = FALSE,
+      allow_sparse_x = FALSE
+    )
+  )
+
+  # brulee takes the quantile levels when predicting, not when fitting (unlike
+  # `tabular_chronos()`), so they are read from the mode stored in the spec.
+  parsnip::set_pred(
+    model = "tabular_icl",
+    eng = "brulee",
+    mode = "quantile regression",
+    type = "quantile",
+    value = list(
+      pre = NULL,
+      post = NULL,
+      func = c(fun = "predict"),
+      args = list(
+        object = quote(object$fit),
+        new_data = quote(new_data),
+        type = "quantile",
+        quantile_levels = quote(object$spec$quantile_levels)
+      )
+    )
+  )
 }
