@@ -4,7 +4,10 @@ test_that("tabular_icl() is registered with parsnip", {
 
   engines <- parsnip::show_engines("tabular_icl")
   expect_true("brulee" %in% engines$engine)
-  expect_setequal(engines$mode, c("classification", "regression"))
+  expect_setequal(
+    engines$mode,
+    c("classification", "quantile regression", "regression")
+  )
 })
 
 test_that("required_pkgs.tabular_icl() returns expected packages", {
@@ -80,4 +83,54 @@ test_that("tabular_icl() fits and predicts in regression mode", {
   # The deterministic stub varies the prediction by row, so .pred must be
   # non-constant.
   expect_gt(length(unique(preds$.pred)), 1L)
+})
+
+test_that("quantile levels are not part of the tabular_icl() fit call", {
+  spec <- tabular_icl() |>
+    parsnip::set_engine("brulee") |>
+    parsnip::set_mode("quantile regression", quantile_levels = (1:9) / 10)
+
+  trans <- parsnip::translate(spec)
+
+  expect_equal(trans$method$fit$func, c(pkg = "brulee", fun = "brulee_tab_icl"))
+  # brulee takes the levels when predicting, not when fitting.
+  expect_false("quantile_levels" %in% names(trans$method$fit$args))
+})
+
+test_that("tabular_icl() fits and predicts in quantile regression mode", {
+  skip_on_cran()
+  skip_if_not_installed("brulee")
+  skip_if_not_installed("torch")
+  skip_if_not(torch::torch_is_installed())
+  skip_if_not_installed("modeldata")
+
+  stub_tabicl_loaders()
+  dat <- deliveries_subset()
+  levels <- c(0.1, 0.5, 0.9)
+
+  spec <- tabular_icl() |>
+    parsnip::set_engine("brulee") |>
+    parsnip::set_mode("quantile regression", quantile_levels = levels)
+
+  fit <- parsnip::fit(spec, time_to_delivery ~ ., data = dat)
+  expect_s3_class(fit, "model_fit")
+  expect_s3_class(fit$fit, "brulee_tab_icl")
+
+  preds <- predict(fit, dat)
+  expect_s3_class(preds, "tbl_df")
+  expect_named(preds, ".pred_quantile")
+  expect_s3_class(preds$.pred_quantile, "quantile_pred")
+  expect_equal(nrow(preds), nrow(dat))
+  expect_equal(hardhat::extract_quantile_levels(preds$.pred_quantile), levels)
+
+  values <- as.matrix(preds$.pred_quantile)
+  expect_all_true(values[, 1] < values[, 3])
+
+  aug <- parsnip::augment(fit, dat)
+  expect_named(aug, c(".pred_quantile", names(dat)))
+
+  expect_snapshot(
+    error = TRUE,
+    predict(fit, dat, quantile_levels = 0.5)
+  )
 })

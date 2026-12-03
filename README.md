@@ -34,8 +34,8 @@ optimize.
 | Model | Function | Mode | Engine | Python |
 |----|----|----|----|:--:|
 | [TabPFN](https://tabpfn.tidymodels.org) | `tabular_pfn()` | `classification`, `regression` | `tabpfn` | ✔ or `brulee` |
-| [TabPFN](https://brulee.tidymodels.org/reference/brulee_tab_pfn.html) | `tabular_pfn()` | `classification`, `regression` | `brulee` |  |
-| [TabICL](https://brulee.tidymodels.org/reference/brulee_tab_icl.html) | `tabular_icl()` | `classification`, `regression` | `brulee` |  |
+| [TabPFN](https://brulee.tidymodels.org/reference/brulee_tab_pfn.html) | `tabular_pfn()` | `classification`, `quantile regression`, `regression` | `brulee` |  |
+| [TabICL](https://brulee.tidymodels.org/reference/brulee_tab_icl.html) | `tabular_icl()` | `classification`, `quantile regression`, `regression` | `brulee` |  |
 | [ResNet](https://brulee.tidymodels.org/reference/brulee_resnet.html) | `tabular_resnet()` | `classification`, `regression` | `brulee` |  |
 | [SAINT](https://brulee.tidymodels.org/reference/brulee_saint.html) | `tabular_saint()` | `classification`, `regression` | `brulee` |  |
 | [AutoInt](https://brulee.tidymodels.org/reference/brulee_auto_int.html) | `tabular_auto_int()` | `classification`, `regression` | `brulee` |  |
