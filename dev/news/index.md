@@ -7,6 +7,14 @@
   engine for the pure R torch TabPFN implementation of that model was
   added (`method = "brulee"`).
 
+- The brulee engines for
+  [`tabular_icl()`](https://parsnip.tidymodels.org/reference/tabular_icl.html)
+  and
+  [`tabular_pfn()`](https://parsnip.tidymodels.org/reference/tabular_pfn.html)
+  gain a `"quantile regression"` mode. The quantile levels are given to
+  [`set_mode()`](https://parsnip.tidymodels.org/reference/set_args.html)
+  and predictions are returned in a `.pred_quantile` column.
+
 - Engine arguments for the brulee and tabpfn engines are now registered
   as tuning parameters: the learning rate schedule arguments (`initial`,
   `largest`, `reduction`, `steps`, `step_size`, `decay`) for
