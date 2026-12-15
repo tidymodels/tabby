@@ -128,7 +128,7 @@ make_tabular_saint <- function() {
     eng = "brulee",
     parsnip = "hidden_units",
     original = "hidden_units",
-    func = list(pkg = "dials", fun = "hidden_units", range = c(2L, 25L)),
+    func = list(pkg = "dials", fun = "hidden_units", range = c(10L, 1000L)),
     has_submodel = FALSE
   )
 
