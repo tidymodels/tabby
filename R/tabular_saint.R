@@ -148,15 +148,6 @@ make_tabular_saint <- function() {
   parsnip::set_model_arg(
     model = "tabular_saint",
     eng = "brulee",
-    parsnip = "target_token",
-    original = "target_token",
-    func = list(pkg = "dials", fun = "target_token"),
-    has_submodel = FALSE
-  )
-
-  parsnip::set_model_arg(
-    model = "tabular_saint",
-    eng = "brulee",
     parsnip = "penalty",
     original = "penalty",
     func = list(pkg = "dials", fun = "penalty"),
