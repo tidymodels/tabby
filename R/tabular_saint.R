@@ -128,7 +128,7 @@ make_tabular_saint <- function() {
     eng = "brulee",
     parsnip = "hidden_units",
     original = "hidden_units",
-    func = list(pkg = "dials", fun = "hidden_units", range = c(2L, 25L)),
+    func = list(pkg = "dials", fun = "hidden_units", range = c(10L, 1000L)),
     has_submodel = FALSE
   )
 
@@ -142,15 +142,6 @@ make_tabular_saint <- function() {
       fun = "activation",
       values = c("relu", "elu", "tanh")
     ),
-    has_submodel = FALSE
-  )
-
-  parsnip::set_model_arg(
-    model = "tabular_saint",
-    eng = "brulee",
-    parsnip = "target_token",
-    original = "target_token",
-    func = list(pkg = "dials", fun = "target_token"),
     has_submodel = FALSE
   )
 
