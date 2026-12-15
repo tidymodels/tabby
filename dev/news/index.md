@@ -28,6 +28,8 @@
   and `training_set_limit` for
   [`tabular_pfn()`](https://parsnip.tidymodels.org/reference/tabular_pfn.html).
 
+- Saint’s `target_token` parameter was removed in brulee and here.
+
 ## tabby 0.0.1
 
 CRAN release: 2026-10-15
