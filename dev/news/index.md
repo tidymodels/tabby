@@ -2,10 +2,9 @@
 
 ## tabby (development version)
 
-- A
-  [`tabular_pfn()`](https://parsnip.tidymodels.org/reference/tabular_pfn.html)
-  engine for the pure R torch TabPFN implementation of that model was
-  added (`method = "brulee"`).
+## tabby 0.1.1
+
+CRAN release: 2026-12-18
 
 - The brulee engines for
   [`tabular_icl()`](https://parsnip.tidymodels.org/reference/tabular_icl.html)
@@ -14,6 +13,17 @@
   gain a `"quantile regression"` mode. The quantile levels are given to
   [`set_mode()`](https://parsnip.tidymodels.org/reference/set_args.html)
   and predictions are returned in a `.pred_quantile` column.
+
+- Saint’s `target_token` parameter was removed in brulee and here.
+
+## tabby 0.1.0
+
+CRAN release: 2026-11-26
+
+- A
+  [`tabular_pfn()`](https://parsnip.tidymodels.org/reference/tabular_pfn.html)
+  engine for the pure R torch TabPFN implementation of that model was
+  added (`method = "brulee"`).
 
 - Engine arguments for the brulee and tabpfn engines are now registered
   as tuning parameters: the learning rate schedule arguments (`initial`,
@@ -27,8 +37,6 @@
   [`tabular_icl()`](https://parsnip.tidymodels.org/reference/tabular_icl.html);
   and `training_set_limit` for
   [`tabular_pfn()`](https://parsnip.tidymodels.org/reference/tabular_pfn.html).
-
-- Saint’s `target_token` parameter was removed in brulee and here.
 
 ## tabby 0.0.1
 
