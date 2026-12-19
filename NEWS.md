@@ -1,3 +1,5 @@
+# tabby (development version)
+
 # tabby 0.1.1
 
 * The brulee engines for `tabular_icl()` and `tabular_pfn()` gain a `"quantile regression"` mode. The quantile levels are given to `set_mode()` and predictions are returned in a `.pred_quantile` column.
